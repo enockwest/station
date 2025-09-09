@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>West Website Co. | Client Sign-up Form</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    West Website Co.
+  </header>
+
+  <div class="form-container">
+    <h2>Client Sign-up Form</h2>
+    <form id="signupForm" action="https://formspree.io/f/manjwjgv" method="POST" enctype="multipart/form-data" name="referral">
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" required>
+
+      <label>Phone</label>
+      <input type="tel" placeholder="+256700000000" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="example@email.com" required>
+
+       <label>Stationery Name</label>
+      <input type="text" placeholder="The stationary name as a referral" required>
+
+
+      <label>Website Category</label>
+      <select id="category" required style="background-color: black;">
+        <option value="">-- Select a Category --</option>
+        <option>Restaurant</option>
+        <option>Guesthouse</option>
+        <option>Motel</option>
+        <option>Bakery</option>
+        <option>Stationery</option>
+        <option>Barbershop</option>
+        <option>Gym</option>
+        <option>Coffee</option>
+        <option>Pizza</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <textarea id="otherField" placeholder="Describe your website please..."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <footer>
+    &copy; 2025 West Website Co. | All Rights Reserved
+  </footer>
+
+  <script>
+    const categorySelect = document.getElementById("category");
+    const otherField = document.getElementById("otherField");
+    const form = document.getElementById("signupForm");
+
+    // Show "Other" field if selected
+    categorySelect.addEventListener("change", function() {
+      if (this.value === "Other") {
+        otherField.style.display = "block";
+        otherField.required = true;
+      } else {
+        otherField.style.display = "none";
+        otherField.required = false;
+      }
+    });
+
+    // Form submission alert
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Thank you! Your form has been submitted.");
+    });
+  </script>
+ 
+</body>
+</html>
